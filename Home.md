@@ -1,0 +1,40 @@
+# Como se conectar:
+
+<?php include("db/db.php");
+$user= "4";
+$urlsite= "http://localhost/www/bellacasa";
+$urlcms= "cms-duarteleme";
+
+include($urlcms."/Connections/db.php");
+
+mysql_select_db($database_db, $db);
+$query_setup = "SELECT * FROM setup WHERE idusuario='$user' ORDER BY id";
+$setup = mysql_query($query_setup, $db) or die(mysql_error());
+$row_setup = mysql_fetch_assoc($setup);
+$totalRows_setup = mysql_num_rows($setup)
+?>
+
+## TAGS PARA HEAD
+
+<title><?php echo $row_setup['titulo']; ?></title>
+
+<!-- FAVICON -->
+<link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
+<link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
+<link rel="icon" href="img/favicon.ico" type="image/x-icon">
+
+<!-- KEYWORDS -->
+<meta name="description" content="<?php echo $row_setup['descricao']; ?>" />
+<meta name="keywords" content="<?php echo $row_setup['keyword']; ?>" />
+<meta name="author" content="ASB COmunicação">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<meta http-equiv="content-language" content="pt">
+<meta name="author" CONTENT="Fabio Duarte Leme, Midiano">
+<meta name="robots" content="index, follow">
+
+<!-- FACEBOOK META -->
+<meta property="og:title" content="<?php echo $row_setup['titulo']; ?>"/>
+<meta property="og:image" content="<?php echo $urlsite ?>/restrito/img/setup/<?php echo $row_setup['imagem']; ?>"/>
+<meta property="og:site_name" content="Fabio Duarte Leme"/>
+<meta property="og:description" content="<?php echo $row_setup['descricao']; ?>"/>
+
