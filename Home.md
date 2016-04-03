@@ -1,6 +1,6 @@
 # Como se conectar:
 
-'<?php include("db/db.php");
+<?php include("db/db.php");
 $user= "4";
 $urlsite= "http://localhost/www/bellacasa";
 $urlcms= "cms-duarteleme";
@@ -12,11 +12,11 @@ $query_setup = "SELECT * FROM setup WHERE idusuario='$user' ORDER BY id";
 $setup = mysql_query($query_setup, $db) or die(mysql_error());
 $row_setup = mysql_fetch_assoc($setup);
 $totalRows_setup = mysql_num_rows($setup)
-?>'
+?>
 
 ## TAGS PARA HEAD
 
-'<title><?php echo $row_setup['titulo']; ?></title>
+<title><?php echo $row_setup['titulo']; ?></title>
 
 <!-- FAVICON -->
 <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
@@ -36,5 +36,6 @@ $totalRows_setup = mysql_num_rows($setup)
 <meta property="og:title" content="<?php echo $row_setup['titulo']; ?>"/>
 <meta property="og:image" content="<?php echo $urlsite ?>/restrito/img/setup/<?php echo $row_setup['imagem']; ?>"/>
 <meta property="og:site_name" content="Fabio Duarte Leme"/>
-<meta property="og:description" content="<?php echo $row_setup['descricao']; ?>"/>'
+<meta property="og:description" content="<?php echo $row_setup['descricao']; ?>"/>
 
+## TAGS PARA HEAD
