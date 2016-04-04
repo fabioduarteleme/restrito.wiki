@@ -38,4 +38,7 @@ $totalRows_setup = mysql_num_rows($setup)
 <meta property="og:site_name" content="Fabio Duarte Leme"/>
 <meta property="og:description" content="<?php echo $row_setup['descricao']; ?>"/>
 
-## TAGS PARA HEAD
+## RETORNO DO FORMULARIO DE CONTATO
+<?php if (@$_GET['s'] == "1") { ?>
+		<div class="notification"> <i class="fa fa-envelope"></i> Seu contato foi enviado com Sucesso!</div>
+		<?php } ?>
