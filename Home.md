@@ -1,8 +1,8 @@
 # Como se conectar:
 
-<?php include("db/db.php");
-$user= "4";
-$urlsite= "http://localhost/www/bellacasa";
+<?php
+$user= "1";
+$urlsite= "http://localhost/www/une";
 $urlcms= "cms-duarteleme";
 
 include($urlcms."/Connections/db.php");
