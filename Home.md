@@ -38,7 +38,18 @@ $totalRows_setup = mysql_num_rows($setup)
 <meta property="og:site_name" content="Fabio Duarte Leme"/>
 <meta property="og:description" content="<?php echo $row_setup['descricao']; ?>"/>
 
+
+## BANNER
+mysql_select_db($database_db, $db);
+$query_banner = "SELECT * FROM banner WHERE idusuario='$user' AND ativo='S' ORDER BY id DESC";
+$banner = mysql_query($query_banner, $db) or die(mysql_error());
+$row_banner = mysql_fetch_assoc($banner);
+$totalRows_banner = mysql_num_rows($banner);
+
+## PUXAR BANNER
+<?php echo $urlsite ?>/<?php echo $urlcms ?>/img/banner/<?php echo $row_banner['imagem']; ?>
+
 ## RETORNO DO FORMULARIO DE CONTATO
 <?php if (@$_GET['s'] == "1") { ?>
-		<div class="notification"> <i class="fa fa-envelope"></i> Seu contato foi enviado com Sucesso!</div>
-		<?php } ?>
+<div class="notification"> <i class="fa fa-envelope"></i> Seu contato foi enviado com Sucesso!</div>
+<?php } ?>
