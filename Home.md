@@ -2,8 +2,8 @@
 
 <?php
 $user= "1";
-$urlsite= "http://localhost/www/une";
-$urlcms= "cms-duarteleme";
+$urlsite= "http://localhost/site";
+$urlcms= "restrito";
 
 include($urlcms."/Connections/db.php");
 
@@ -37,7 +37,6 @@ $totalRows_setup = mysql_num_rows($setup)
 <meta property="og:image" content="<?php echo $urlsite ?>/restrito/img/setup/<?php echo $row_setup['imagem']; ?>"/>
 <meta property="og:site_name" content="Fabio Duarte Leme"/>
 <meta property="og:description" content="<?php echo $row_setup['descricao']; ?>"/>
-
 
 ## BANNER
 mysql_select_db($database_db, $db);
