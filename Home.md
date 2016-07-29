@@ -6,6 +6,7 @@ $urlsite= "http://localhost/site";
 $urlcms= "restrito";
 
 include($urlcms."/Connections/db.php");
+include($urlcms."/classes/function.php");
 
 mysql_select_db($database_db, $db);
 $query_setup = "SELECT * FROM setup WHERE idusuario='$user' ORDER BY id";
@@ -52,3 +53,14 @@ $totalRows_banner = mysql_num_rows($banner);
 <?php if (@$_GET['s'] == "1") { ?>
 <div class="notification"> <i class="fa fa-envelope"></i> Seu contato foi enviado com Sucesso!</div>
 <?php } ?>
+
+## NOTICIAS
+mysql_select_db($database_db, $db);
+$query_noticias = "SELECT * FROM paginas WHERE idusuario='$user' AND tipo='noticia' ORDER BY id DESC LIMIT 3";
+$noticias = mysql_query($query_noticias, $db) or die(mysql_error());
+$row_noticias = mysql_fetch_assoc($noticias);
+$totalRows_noticias = mysql_num_rows($noticias); ?>
+
+## PUXAR DADOS DA NOTICIA
+<?php echo limitar($row_noticias['texto01'],"100"); ?>
+<img src="<?php echo $urlsite ?>/<?php echo $urlcms ?>/classes/resize.php?src=/restrito/img/paginas/<?php echo $row_noticias['id']; ?>&h=368&w=369&zc=1&q=100&s=0" alt="<?php echo $row_noticias['titulo']; ?>" alt="image">
