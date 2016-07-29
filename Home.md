@@ -7,6 +7,7 @@ $urlcms= "restrito";
 
 include($urlcms."/Connections/db.php");
 include($urlcms."/classes/function.php");
+$menuativo = basename($_SERVER['SCRIPT_NAME']);
 
 mysql_select_db($database_db, $db);
 $query_setup = "SELECT * FROM setup WHERE idusuario='$user' ORDER BY id";
@@ -48,6 +49,19 @@ $totalRows_banner = mysql_num_rows($banner);
 
 ## PUXAR BANNER
 <?php echo $urlsite ?>/<?php echo $urlcms ?>/img/banner/<?php echo $row_banner['imagem']; ?>
+
+## MENU COM CLASSE ACTIVE
+<?php if ($menuativo  == "pagina.php") { ?> class="active" <?php }  ?>
+
+## FORMULÁRIO
+<form method="post" action="<?php echo $urlcms ?>/controller/contatosController.php" id="contact-form">
+<input type="hidden" name="ativo" value="S" />
+<input type="hidden" name="idusuario" value="1" />
+<input type="hidden" name="estado" value="PR" />
+<input type="hidden" name="cidade" value="Cianorte" />
+<input type="hidden" name="data_cadastro" value="<?php echo date("Y-m-d") ?>" />
+<input type="hidden" name="hora_cadastro" value="<?php echo date("H:i:s") ?>" />
+<input type="hidden" name="MM_insert" value="addForm" />
 
 ## RETORNO DO FORMULARIO DE CONTATO
 <?php if (@$_GET['s'] == "1") { ?>
