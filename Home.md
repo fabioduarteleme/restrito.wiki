@@ -77,4 +77,4 @@ $totalRows_noticias = mysql_num_rows($noticias); ?>
 
 ## PUXAR DADOS DA NOTICIA
 <?php echo limitar($row_noticias['texto01'],"100"); ?>
-<img src="<?php echo $urlsite ?>/<?php echo $urlcms ?>/classes/resize.php?src=/restrito/img/paginas/<?php echo $row_noticias['id']; ?>&h=368&w=369&zc=1&q=100&s=0" alt="<?php echo $row_noticias['titulo']; ?>" alt="image">
+<img src="<?php echo $urlsite ?>/<?php echo $urlcms ?>/classes/resize.php?src=/restrito/img/paginas/<?php echo $row_noticias['imagem']; ?>&h=368&w=369&zc=1&q=100&s=0" alt="<?php echo $row_noticias['titulo']; ?>">
